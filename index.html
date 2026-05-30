@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FSS</title>
+    <style>
+        /* Cosmic 2045 Portrait Styling */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at top, rgba(56, 189, 248, 0.16), transparent 18%), radial-gradient(circle at 80% 10%, rgba(168, 85, 247, 0.12), transparent 12%), linear-gradient(180deg, #050914 0%, #09101d 50%, #0d1223 100%);
+            color: #e2e8f0;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: radial-gradient(circle at 10% 10%, rgba(255,255,255,0.18) 0.5px, transparent 0.5px), radial-gradient(circle at 25% 20%, rgba(255,255,255,0.14) 0.75px, transparent 0.75px), radial-gradient(circle at 70% 30%, rgba(255,255,255,0.12) 1px, transparent 1px), radial-gradient(circle at 80% 80%, rgba(255,255,255,0.08) 1px, transparent 1px), radial-gradient(circle at 45% 15%, rgba(56,189,248,0.24) 1px, transparent 1px);
+            opacity: 0.45;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            width: 100%;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            backdrop-filter: blur(18px);
+            background: rgba(4, 13, 27, 0.8);
+        }
+
+        .nav-container {
+            max-width: 720px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.25rem;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 800;
+            letter-spacing: 0.22em;
+            color: #38bdf8;
+            text-transform: uppercase;
+        }
+
+        nav {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        nav a {
+            color: rgba(226, 232, 240, 0.88);
+            font-weight: 600;
+            font-size: 0.92rem;
+            transition: color 0.25s ease, transform 0.25s ease;
+        }
+
+        nav a:hover {
+            color: #38bdf8;
+            transform: translateY(-2px);
+        }
+
+        .page-shell {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-bottom: 3rem;
+        }
+
+        .hero {
+            position: relative;
+            width: min(720px, calc(100% - 2rem));
+            margin: 2rem auto 1.5rem;
+            padding: 2.5rem 2rem 3rem;
+            border-radius: 32px;
+            background: rgba(10, 18, 38, 0.92);
+            border: 1px solid rgba(255,255,255,0.08);
+            box-shadow: 0 32px 80px rgba(8, 18, 40, 0.45);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -25%;
+            width: 260px;
+            height: 260px;
+            background: radial-gradient(circle at 30% 30%, rgba(56,189,248,0.65), transparent 38%);
+            filter: blur(24px);
+            opacity: 0.8;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -20%;
+            left: -15%;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 1px solid rgba(56,189,248,0.18);
+            box-shadow: 0 0 120px rgba(56,189,248,0.12);
+            background: radial-gradient(circle at 35% 35%, rgba(59,130,246,0.42), transparent 42%);
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            padding: 0.55rem 1rem;
+            border-radius: 999px;
+            background: rgba(56,189,248,0.16);
+            color: #7dd3fc;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            font-size: 0.85rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.4rem, 5vw, 3.8rem);
+            line-height: 1.05;
+            letter-spacing: -0.04em;
+            margin-bottom: 1.2rem;
+            color: #f8fafc;
+        }
+
+        .hero p {
+            font-size: 1.05rem;
+            color: #cbd5e1;
+            max-width: 650px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .hero-globe {
+            position: absolute;
+            top: 18px;
+            right: 20px;
+            width: 108px;
+            height: 108px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 40% 40%, rgba(236, 72, 153, 0.9), rgba(14, 14, 42, 0.2));
+            border: 1px solid rgba(255,255,255,0.16);
+            box-shadow: 0 0 48px rgba(236,72,153,0.18);
+            overflow: hidden;
+        }
+
+        .hero-globe::before,
+        .hero-globe::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.18);
+        }
+
+        .hero-globe::before {
+            inset: 8px;
+            opacity: 0.6;
+        }
+
+        .hero-globe::after {
+            inset: 22px;
+            opacity: 0.35;
+        }
+
+        .container {
+            width: min(720px, calc(100% - 2rem));
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .glass-card {
+            border-radius: 28px;
+            padding: 1.8rem;
+            background: rgba(15, 23, 42, 0.88);
+            border: 1px solid rgba(255,255,255,0.08);
+            box-shadow: 0 28px 60px rgba(8, 14, 33, 0.25);
+        }
+
+        .glass-card h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #dbeafe;
+            border-bottom: 2px solid rgba(56,189,248,0.3);
+            padding-bottom: 0.75rem;
+        }
+
+        .glass-card p {
+            color: #cbd5e1;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .skills-grid,
+        .projects-grid,
+        .gis-grid {
+            display: grid;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .skills-grid {
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        }
+
+        .skill-card,
+        .project-card,
+        .contact-info,
+        .gis-card {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 22px;
+            padding: 1.35rem;
+            box-shadow: 0 18px 28px rgba(3, 12, 34, 0.2);
+            backdrop-filter: blur(4px);
+        }
+
+        .skill-card h3,
+        .project-info h3,
+        .gis-card h3 {
+            color: #f8fafc;
+            margin-bottom: 0.65rem;
+            font-size: 1.05rem;
+        }
+
+        .skill-card p,
+        .project-info p,
+        .contact-item,
+        .gis-card p {
+            color: #cbd5e1;
+            font-size: 0.96rem;
+            line-height: 1.8;
+        }
+
+        .project-card {
+            overflow: hidden;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 28px 65px rgba(3, 12, 34, 0.24);
+        }
+
+        .project-img-placeholder {
+            background: radial-gradient(circle at 30% 30%, rgba(56,189,248,0.35), transparent 50%), linear-gradient(135deg, rgba(15,23,42,1), rgba(34, 48, 88, 0.95));
+            color: #a5b4fc;
+            min-height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-size: 0.92rem;
+        }
+
+        .project-info {
+            padding: 1.4rem 1.5rem 1.5rem;
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.25rem;
+            background: rgba(56,189,248,0.12);
+            border: 1px solid rgba(56,189,248,0.22);
+            color: #7dd3fc;
+            padding: 0.35rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .contact-info {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .contact-item {
+            display: grid;
+            grid-template-columns: 110px 1fr;
+            gap: 0.75rem;
+            font-size: 0.98rem;
+            color: #cbd5e1;
+        }
+
+        .contact-item strong {
+            color: #93c5fd;
+        }
+
+        .gis-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .gis-card {
+            border-top: 4px solid #7c3aed;
+        }
+
+        .gis-card strong {
+            display: block;
+            margin-top: 0.5rem;
+            color: #a5b4fc;
+            font-weight: 700;
+        }
+
+        footer {
+            width: 100%;
+            text-align: center;
+            color: rgba(226, 232, 240, 0.7);
+            padding: 1.5rem 1rem 2rem;
+            font-size: 0.95rem;
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 720px) {
+            .nav-container {
+                padding: 1rem;
+            }
+
+            .hero {
+                margin: 1.5rem auto;
+                padding: 2rem 1.5rem 2.5rem;
+            }
+
+            .hero-globe {
+                width: 84px;
+                height: 84px;
+                top: 16px;
+                right: 16px;
+            }
+
+            .project-img-placeholder {
+                min-height: 150px;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+
+            .hero h1 {
+                font-size: 2.15rem;
+            }
+
+            .skills-grid,
+            .projects-grid,
+            .gis-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-item {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <div class="logo">FSS</div>
+            <nav>
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page-shell">
+        <section class="hero">
+            <span class="hero-badge">Geoinformation Technology</span>
+            <div class="hero-globe"></div>
+            <h1>Festus Shipanga</h1>
+            <p>Future-facing geospatial engineer shaping Namibia's smart cities through planetary intelligence, AR-enabled mapping, and next-generation spatial systems.</p>
+        </section>
+
+        <div class="container">
+            <section id="about" class="glass-card">
+                <h2>About Me</h2>
+                <p>I am a Geoinformation Technology student with high ambitions to become a GIS Technician. I turn complex spatial data into actionable insights through satellite image analysis, GIS modeling, and sustainable planning. My work focuses on urban growth, informal settlement mapping, and data-driven decisions for resilient Namibian infrastructure in the age of intelligent cities.</p>
+            </section>
+
+            <section id="skills" class="glass-card">
+                <h2>Technical Core</h2>
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <h3>GIS Systems</h3>
+                        <p>ArcGIS Pro, ArcGIS Desktop, and QGIS mapping ecosystems.</p>
+                    </div>
+                    <div class="skill-card">
+                        <h3>Remote Sensing</h3>
+                        <p>Satellite image processing, land cover classification, and analysis.</p>
+                    </div>
+                    <div class="skill-card">
+                        <h3>Data Handling</h3>
+                        <p>Spatial database management, digitization, and cartographic design.</p>
+                    </div>
+                    <div class="skill-card">
+                        <h3>Urban Dynamics</h3>
+                        <p>Analyzing rapid urbanization, informal settlement growth patterns, and SDG alignment indicators.</p>
+                    </div>
+                    <div class="skill-card">
+                        <h3>Spatial Modeling</h3>
+                        <p>Utilizing weighted overlay and multi-temporal analysis for infrastructure and risk assessment.</p>
+                    </div>
+                    <div class="skill-card">
+                        <h3>Data & Cartography</h3>
+                        <p>Spatial database management, vector digitization, and professional cartographic design.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="projects" class="glass-card">
+                <h2>Featured Projects</h2>
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <div class="project-img-placeholder">Spatial Analysis Map</div>
+                        <div class="project-info">
+                            <h3>Urban Expansion Mapping</h3>
+                            <p>A multi-temporal analysis tracking informal settlement growth and land-use shifts over a 10-year period using satellite imagery classification.</p>
+                            <span class="tag">ArcGIS Pro</span>
+                            <span class="tag">Remote Sensing</span>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-img-placeholder">Cartography Layout</div>
+                        <div class="project-info">
+                            <h3>Environmental Vulnerability Assessment</h3>
+                            <p>Developed weighted overlay models to map terrain vulnerability, helping identify high-risk zones for local infrastructure planning.</p>
+                            <span class="tag">QGIS</span>
+                            <span class="tag">Spatial Modeling</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="contact" class="glass-card">
+                <h2>Get In Touch</h2>
+                <div class="contact-info">
+                    <div class="contact-item"><strong>Email</strong><span>salufts@gmail.com</span></div>
+                    <div class="contact-item"><strong>Location</strong><span>Windhoek, Namibia</span></div>
+                    <div class="contact-item"><strong>GitHub</strong><span>github.com/Salufts</span></div>
+                    <div class="contact-item"><strong>LinkedIn</strong><span>linkedin.com/in/Festus-Shipanga</span></div>
+                    <div class="contact-item"><strong>Twitter</strong><span>twitter.com/Salufts</span></div>
+                    <div class="contact-item"><strong>Instagram</strong><span>instagram.com/nandile____</span></div>
+                </div>
+            </section>
+
+            <section id="gis-facts" class="glass-card">
+                <h2>Spatial Data in Namibia</h2>
+                <p>How Geoinformation Technology is driving national development and conservation:</p>
+                <div class="gis-grid">
+                    <div class="gis-card">
+                        <h3>N$ 2.5B</h3>
+                        <strong>Urban Formalization</strong>
+                        <p>National development plans aim to formalize 50% of informal settlements by 2029, relying heavily on aerial LiDAR and drone photogrammetry for cadastral planning.</p>
+                    </div>
+                    <div class="gis-card">
+                        <h3>Global Hub</h3>
+                        <strong>Gobabeb Remote Sensing</strong>
+                        <p>The Namib Desert serves as an international satellite calibration zone, utilizing geospatial intelligence and predictive analytics to model dryland climate shifts.</p>
+                    </div>
+                    <div class="gis-card">
+                        <h3>CONINFO</h3>
+                        <strong>Community Conservation</strong>
+                        <p>A specialized national GIS framework used to manage community-based natural resources, mapping human-wildlife dynamics across trans-frontier landscapes.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 | Geoinformation Technology · Festus Shipanga</p>
+        <p>inspired by Dennis.</p>
+    </footer>
+</body>
+</html>
